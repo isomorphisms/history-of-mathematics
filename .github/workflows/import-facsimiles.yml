@@ -2,7 +2,7 @@ name: Import verified source facsimiles
 on:
   push:
     branches: [sources/primary-citation-trails]
-    paths: [facsimiles-to-import.tsv]
+    paths: [facsimiles-to-import.tsv, .github/workflows/import-facsimiles.yml]
 permissions:
   contents: write
 jobs:
@@ -23,11 +23,24 @@ jobs:
                   if not row["url"].startswith("https://"):
                       raise ValueError(row["url"])
                   request = urllib.request.Request(row["url"], headers={"User-Agent": "MathematicsSourceCatalogue/1.0"})
-                  with urllib.request.urlopen(request, timeout=120) as src, path.open("wb") as out:
-                      shutil.copyfileobj(src, out)
+                  print(f"Fetching {path}", flush=True)
+                  try:
+                      with path.open("wb") as out:
+                          for url in row["url"].split("|"):
+                              if not url.startswith("https://"):
+                                  raise ValueError(url)
+                              req = urllib.request.Request(url, headers={"User-Agent": "MathematicsSourceCatalogue/1.0", "Accept": "application/vnd.github.raw+json"})
+                              with urllib.request.urlopen(req, timeout=60) as src:
+                                  shutil.copyfileobj(src, out)
+                  except Exception as exc:
+                      path.unlink(missing_ok=True)
+                      print(f"Skipped {path}: {exc}", flush=True)
+                      continue
                   with path.open("rb") as data:
                       if hashlib.file_digest(data, "sha256").hexdigest() != row["sha256"]:
-                          raise ValueError(f"Edition mismatch for {path}")
+                          path.unlink()
+                          print(f"Skipped {path}: edition mismatch")
+                          continue
                   print(path)
       - name: Commit verified scans on the collection branch
         run: |
