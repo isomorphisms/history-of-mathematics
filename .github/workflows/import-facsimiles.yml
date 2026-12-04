@@ -1,0 +1,38 @@
+name: Import verified source facsimiles
+on:
+  push:
+    branches: [sources/primary-citation-trails]
+    paths: [facsimiles-to-import.tsv]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve each edition and check its digest
+        shell: python
+        run: |
+          import csv, hashlib, pathlib, shutil, urllib.request
+          with open("facsimiles-to-import.tsv", encoding="utf-8") as stream:
+              for row in csv.DictReader(stream, delimiter="\t"):
+                  path = pathlib.Path(row["path"])
+                  if path.is_absolute() or ".." in path.parts or path.parts[0] != "sources":
+                      raise ValueError(path)
+                  path.parent.mkdir(parents=True, exist_ok=True)
+                  if not row["url"].startswith("https://"):
+                      raise ValueError(row["url"])
+                  request = urllib.request.Request(row["url"], headers={"User-Agent": "MathematicsSourceCatalogue/1.0"})
+                  with urllib.request.urlopen(request, timeout=120) as src, path.open("wb") as out:
+                      shutil.copyfileobj(src, out)
+                  with path.open("rb") as data:
+                      if hashlib.file_digest(data, "sha256").hexdigest() != row["sha256"]:
+                          raise ValueError(f"Edition mismatch for {path}")
+                  print(path)
+      - name: Commit verified scans on the collection branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- sources/
+          git diff --cached --quiet || git commit -m "Mirror verified historical editions"
+          git push origin HEAD:refs/heads/sources/primary-citation-trails
