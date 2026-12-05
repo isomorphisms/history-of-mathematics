@@ -9,12 +9,13 @@ A catalogue of historical questions, the books and papers used to investigate th
 | How did associativity become a condition that multiplication could fail? | [Associativity, Graves's octaves, and Cayley's publication](sources/associativity-octonions/README.md) | Hamilton–Graves correspondence, Hamilton's printed accounts, Cayley's selection of algebraic laws, and candidate modern sources. |
 | What was the dispute described as the Gruppenpest? | [Group-theoretic methods in quantum physics](sources/gruppenpest/README.md) | Weyl's preface, Slater's alternative, and the Ehrenfest–Pauli correspondence trail. |
 | Which Riemann–Naturphilosophie analyses were previously discussed, and what documents support them? | [Riemann, Naturphilosophie, and later interpretations](sources/riemann-naturphilosophie/README.md) | Recovered Bottazzini–Tazzioli link, Scholz and Darrigol leads, Riemann's own fragments, Klein, Siegel, and correspondence. |
+| Where did the blog move from generalized addition and group constructions to claims about their meaning or use? | [Blog algebra and modelling review](sources/blog-algebra-review/README.md) | Search of 1,334 backup posts; 72 selected bodies read, the recovered ECG diagram, and Freyd/Aumann source trails. |
 
 The scope includes choices of operations and laws—associativity, commutativity, identities, zero and related constructions—not an endorsement of group theory inferred from its curricular position. These dossiers distinguish what a mathematical argument establishes, what a historical document says, and what a later interpretation claims.
 
 ## How to read the records
 
-Each dossier has `sources.tsv`, `citation-edges.tsv`, and `attempts.tsv`. They identify exact works and editions, passages inspected, intermediaries in a citation chain, searches that did not resolve a question, and access or reuse limits. A bibliographic match is not proof that it was the owner's remembered source. A failed retrieval does not establish that a document is absent.
+The historical dossiers have `sources.tsv`, `citation-edges.tsv`, and `attempts.tsv`. The blog review adds a corpus index, a candidate list, and an explicit reading register. They identify exact works and editions, passages inspected, intermediaries in a citation chain, searches that did not resolve a question, and access or reuse limits. A bibliographic match is not proof that it was the owner's remembered source. A failed retrieval does not establish that a document is absent.
 
 The Riemann dossier also inventories all [77 entries in Bottazzini–Tazzioli's bibliography](sources/riemann-naturphilosophie/bibliography.tsv), with [locating attempts for the 55 entries not covered by the initial investigation](sources/riemann-naturphilosophie/bibliography-searches.tsv). Located collections, inspected passages, metadata-only matches and unresolved searches have separate statuses.
 
