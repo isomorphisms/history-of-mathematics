@@ -1,0 +1,102 @@
+name: Preserve verified algebra and Riemann sources
+
+on:
+  push:
+    branches:
+      - sources/algebra-riemann-trails
+    paths:
+      - sources/mirrors.tsv
+      - .github/workflows/import-algebra-riemann-mirrors.yml
+
+concurrency:
+  group: import-algebra-riemann-mirrors
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: github.repository == 'isomorphisms/history-of-mathematics' && github.ref == 'refs/heads/sources/algebra-riemann-trails'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: sources/algebra-riemann-trails
+      - name: Acquire and verify the seven recorded files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures
+          import csv
+          import hashlib
+          import pathlib
+          import subprocess
+          import urllib.parse
+
+          with open('sources/mirrors.tsv', newline='') as handle:
+              rows = list(csv.DictReader(handle, delimiter='\t'))
+          if len(rows) != 7:
+              raise RuntimeError('Expected exactly seven recorded files')
+          if sum(int(row['bytes']) for row in rows) >= 100_000_000:
+              raise RuntimeError('Unexpected total file size')
+
+          def verify(path, row):
+              data = path.read_bytes()
+              if len(data) != int(row['bytes']):
+                  raise RuntimeError(f"Size mismatch: {row['path']}")
+              if hashlib.sha256(data).hexdigest() != row['sha256']:
+                  raise RuntimeError(f"SHA-256 mismatch: {row['path']}")
+              suffix = pathlib.PurePosixPath(row['path']).suffix
+              if suffix == '.pdf' and not data.startswith(b'%PDF-'):
+                  raise RuntimeError(f"Not a PDF: {row['path']}")
+              if suffix == '.txt':
+                  data.decode('utf-8')
+
+          def acquire(row):
+              relative = pathlib.PurePosixPath(row['path'])
+              if relative.is_absolute() or '..' in relative.parts:
+                  raise RuntimeError('Unexpected relative path')
+              if len(relative.parts) != 3 or relative.parts[1] != 'mirrors':
+                  raise RuntimeError('Unexpected source layout')
+              if relative.parts[0] not in {'associativity-octonions', 'riemann-naturphilosophie'}:
+                  raise RuntimeError('Unexpected source dossier')
+              if relative.suffix not in {'.pdf', '.txt'} or int(row['bytes']) >= 50_000_000:
+                  raise RuntimeError('Unexpected file type or size')
+              destination = pathlib.Path('sources') / relative
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              if destination.exists():
+                  verify(destination, row)
+                  return str(destination)
+              temporary = destination.with_name(destination.name + '.part')
+              errors = []
+              for url in dict.fromkeys([row['source_url'], row['final_url']]):
+                  if urllib.parse.urlsplit(url).scheme != 'https':
+                      raise RuntimeError('Expected HTTPS source')
+                  try:
+                      subprocess.run([
+                          'curl', '--fail', '--location', '--silent', '--show-error',
+                          '--retry', '2', '--connect-timeout', '30', '--max-time', '300',
+                          '--max-filesize', '50000000', '--output', str(temporary), url
+                      ], check=True)
+                      verify(temporary, row)
+                      temporary.replace(destination)
+                      print(f"Verified {destination}: {row['bytes']} bytes, {row['sha256']}", flush=True)
+                      return str(destination)
+                  except Exception as error:
+                      errors.append(str(error))
+                      temporary.unlink(missing_ok=True)
+              raise RuntimeError(f"Could not acquire {row['path']}: {errors}")
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+              paths = list(executor.map(acquire, rows))
+          subprocess.run(['git', 'add', '--', *paths], check=True)
+          changed = subprocess.run(['git', 'diff', '--cached', '--quiet']).returncode
+          if changed not in (0, 1):
+              raise RuntimeError('Cannot inspect staged changes')
+          if changed == 1:
+              subprocess.run(['git', 'config', 'user.name', 'github-actions[bot]'], check=True)
+              subprocess.run(['git', 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'], check=True)
+              subprocess.run(['git', 'commit', '-m', 'Preserve seven verified historical source files'], check=True)
+              subprocess.run(['git', 'push', 'origin', 'HEAD:refs/heads/sources/algebra-riemann-trails'], check=True)
+          PY
