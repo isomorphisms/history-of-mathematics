@@ -1,0 +1,4 @@
+# Keep preserved sources byte-for-byte and omit book contents from review diffs.
+sources/**/mirrors/* -text -diff linguist-vendored
+# An empty final TSV cell is represented by a trailing tab.
+*.tsv whitespace=-blank-at-eol

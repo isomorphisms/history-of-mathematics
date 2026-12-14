@@ -1,0 +1,11 @@
+checked_date	source_id	url	action	result	note
+2026-12-05	wordpress-backup	https://public-api.wordpress.com/rest/v1.1/sites/isomorphismes.wordpress.com/posts/?number=100&page=1	14-page acquisition	complete_for_reported_response_total	1334 unique IDs; per-page receipts in acquisitions.tsv
+2026-12-05	tumblr-originals	https://isomorphismes.tumblr.com/	Selected original-page comparison	partial_original_coverage	Verified URLs recorded for Vectors, Wiener processes, matrices, and identity matrix; no claim of complete original archive
+2026-12-05	freyd-2003-foreword	https://tac.mta.ca/tac/reprints/articles/3/foreword.pdf	Read official PDF passage	success	Exact remembered wording matched; personal reading history unconfirmed
+2026-12-05	freyd-1964-2003	https://tac.mta.ca/tac/reprints/articles/3/tr3.pdf	Read original pages referenced by foreword	success	Printed 85-86 checked on PDF page images
+2026-12-05	hart-aumann-2005	https://math.huji.ac.il/~hart/papers/md-publ-aumann.pdf	Read primary interview passage	success	Printed 687 / PDF5; medical-school anecdote concerns knot theory
+2026-12-05	aumann-2011	https://www.rmmj.org.il/issues/3/21/manuscript	Read publisher full text	success	Anecdote and its DNA explanation inspected; CC BY3.0 record
+2026-12-05	darrigol-2005-preface	https://academic.oup.com/book/54747/chapter/422683393	Publisher record and text lookup	partial	Metadata and indexed excerpt located; direct full-page open failed
+2026-12-05	darrigol-2005-preface	https://www.oca.eu/etc7/EE250/texts/darrigol.pdf	Retrieve excerpt PDF	failed	No complete preface acquisition in this pass
+2026-12-05	blog-wp-1494	https://isomorphismes.wordpress.com/2012/07/29/my-theory-of-economic-theory/	Direct web-page open	failed_with_successful_alternative	Full post read from acquired public API body; failed renderer does not mean absent text
+2026-12-05	aristotle-time-attribution		Inspect citation supplied by blog	unresolved	No work or passage supplied; no broader Aristotle priority investigation claimed

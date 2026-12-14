@@ -1,0 +1,9 @@
+from_id	to_id	relationship	note
+blog-wp-3139	qrs-nomenclature	embedded_image	Exact Commons filename appears in embedded image URL
+blog-wp-3139	ecgsyn-2003	new_comparison_not_original_citation	Explicit dynamical model offers a concrete comparison, not recovered provenance
+blog-wp-3001	flanigan-kazdan	named_pedagogical_source	Book ISBN and authors credited for diagrams
+blog-wp-3227	rhodes-wild-book	reviewed_book	Author reports partial reading and criticism
+blog-wp-3227	aristotle-time-attribution	unsupported_attribution	No work or passage supplied
+blog-wp-1301	baez-dolan-2000	attributed_reading	Source bookmark
+freyd-2003-foreword	freyd-1964-2003	explicit_page_reference	Foreword page 4 refers to original pages 85-86
+aumann-2011	hart-aumann-2005	same_anecdote_comparison	Both inspected; not a claim of explicit citation by the later article

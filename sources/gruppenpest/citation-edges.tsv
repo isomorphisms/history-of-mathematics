@@ -1,0 +1,15 @@
+from_id	to_id	locator	relation	verification	notes
+GP-BLOG-GROUP-2013	GP-BAEZ-1995	2013 article discussion of reflection groups	hyperlinks	DIRECT_CITATION_CHECKED	An actual user-blog link. This establishes neither a Gruppenpest occurrence in Baez nor the user's forgotten source.
+GP-SCHNEIDER-2009	GP-PAULI-1979	Printed p. 59 n. 162; PDF page 68	cites_p474_for_Ehrenfest_letter	DIRECT_CITATION_CHECKED	Footnote identifies Ehrenfest to Pauli 22.9.1928 and Pauli 1979 p. 474. The cited page itself has not been read.
+GP-PAULI-1979	GP-EHRENFEST-1928	p. 474 as cited by Schneider	publishes_letter	REPORTED_NOT_INSPECTED	Published volume and 1928 chapter metadata verified; p. 474 and manuscript not inspected.
+GP-SCHNEIDER-2009	GP-EHRENFEST-1928	Printed p. 59 and n. 162	attributes_early_usage	DIRECT_REPORT_CHECKED	Schneider treats earliest occurrence and coinage cautiously; this is not a direct manuscript check.
+GP-SCHOLZ-2005	GP-MEHRA-2000	Printed p. 49 n. 81; bibliography p. 57	cites_p473_for_Ehrenfest_letter	DIRECT_CITATION_CHECKED	Immediate source is Mehra/Rechenberg vol. VI p. 473. That page is not read here.
+GP-MEHRA-2000	GP-EHRENFEST-1928	p. 473 as cited by Scholz	quotes_or_reports_letter	REPORTED_NOT_INSPECTED	Need to inspect p. 473 and its own source note before completing this chain.
+GP-SCHOLZ-2005	GP-EHRENFEST-1928	Printed p. 49 n. 81	quotes_via_Mehra_Rechenberg	DIRECT_REPORT_CHECKED	Intermediate citation preserved; no claim to have read the manuscript.
+GP-SCHOLZ-2005	GP-SLATER-1929	Printed pp. 49-50; bibliography p. 59	discusses_and_cites	DIRECT_CITATION_CHECKED	Contemporary alternative in atomic spectroscopy; full Slater article remains to be acquired.
+GP-WEISS-2014	GP-STERNBERG-1994	Paragraph introducing Slater autobiography quotation	attributes_quotation_to_preface	DIRECT_CITATION_CHECKED	Discovery lead only. Exact Sternberg preface text not verified.
+GP-STERNBERG-1994	GP-SLATER-1975	Preface; Slater pp. 60-62 reported by Weiss	quotes_memoir	REPORTED_NOT_INSPECTED	Neither the relevant Sternberg preface page nor original Slater memoir pages were read successfully.
+GP-CERN-RIGHTS	GP-EHRENFEST-1928	Conditions governing reproduction	states_archive_reproduction_policy	DIRECT_POLICY_CHECKED	CERN guide requires permission; none obtained. Not a determination of worldwide underlying-letter copyright.
+GP-MACTUTOR-RIGHTS	GP-WEYL-1931	Exception for Extras section	limits_general_site_licence	DIRECT_POLICY_CHECKED	Weyl extract is in Extras and is outside the site's blanket CC BY-SA licence.
+GP-ARXIV-RIGHTS	GP-SCHOLZ-2005	Licence destination linked from arXiv metadata	states_repository_distribution_terms	DIRECT_POLICY_CHECKED	No general third-party mirroring grant inferred.
+GP-COPYRIGHT-US	GP-SLATER-1929	Public-domain publication-date rule	informs_US_rights_assessment	REASONED_APPLICATION	Apply official rule to the 1929 U.S. original, not modern website additions or every jurisdiction.
